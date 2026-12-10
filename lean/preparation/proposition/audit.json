@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index 0, 1 and 2 are explicit cases. The only remaining possible Fin 4 value is 3, whose branch has the fourth archived shading.",
+      "clause": "patterns",
+      "conclusion": "The four Finset values give the four Class 69 shadings in source order. The increasing comparisons in IsOccurrence supply the common classical pattern 12.",
+      "definitions": "Definition 2.1 on p. 5 defines a mesh pattern by a classical permutation and shaded cells indexed by their bottom-left corners. The archived literal macros list dots 1/1 and 2/2 and precisely the 16 cell pairs in these four Lean branches.",
+      "dependencies": "The pattern data uses only Fin and Finset of natural-number pairs. The source coordinates are checked against the archived macros quoted for Conjecture 1 and the text identifying these same patterns in Remark 1.3.",
+      "hypotheses": "All four patterns have underlying pattern 12 and all shaded pairs lie in the cells with coordinates from zero through two.",
+      "nonvacuity": "All four index values exist and each shading is a concrete set of four distinct cells. The index domain is independent of permutation length.",
+      "quantifiers": "The index set I has exactly four elements. Fin 4 has values 0, 1, 2, 3, so the wildcard branch covers exactly index 3.",
+      "scope_and_credit": "Remark 1.3 on p. 3 identifies the four Class 69 patterns. The p. 17 Conjecture 1 uses the same class on involutions. The shading data is shared across these different permutation domains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each coordinate is 0, 1 or 2, so points outside the two selected positions or values belong to the outer cells as well as the middle cells.",
+      "clause": "relative-box",
+      "conclusion": "The two counts identify the lower-left cell coordinates in the 3 by 3 grid relative to the two selected points, as required by Definition 2.1.",
+      "definitions": "The first sum counts selected positions strictly smaller than r. The second counts selected values strictly smaller than σ(r). Both agree with the cell coordinates of the mesh diagram.",
+      "dependencies": "The definition uses the total order on Fin n and the bijectivity of Equiv.Perm. No arithmetic on actual one-based labels is needed because the order is preserved.",
+      "hypotheses": "The domain Fin n orders positions and values. The occurrence test requires i < j, increasing values, and r distinct from both selected positions.",
+      "nonvacuity": "For n at least three, other positions can exist and the two comparisons determine an actual relative cell for each such point.",
+      "quantifiers": "For each length n, every permutation and each triple of positions i, j, r, box assigns one relative cell. Its use is restricted to r other than i and j.",
+      "scope_and_credit": "The cell convention follows Definition 2.1 on p. 5 and its grid representation. The count-of-selected-points wording is an equivalent explicit interpretation for length two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is below two no ordered increasing pair exists. At n=2 there are no other positions, so only the classical increasing condition determines occurrence.",
+      "clause": "occurrence",
+      "conclusion": "IsOccurrence holds exactly when the increasing selected pair realizes the mesh pattern and all additional points avoid its shaded cells.",
+      "definitions": "The increasing position and value conditions encode the two dots of pattern 12. For a third point, box outside R is precisely the mesh shading exclusion.",
+      "dependencies": "The predicate depends on the exact relative-box definition and the appropriate concrete R. The paper on p. 6 selects values a<b with inverse positions increasing, in bijection with selected position pairs.",
+      "hypotheses": "A permutation is a bijection and therefore has distinct values at distinct positions. The strict inequalities select the required order without tie cases.",
+      "nonvacuity": "The increasing permutation at n=2 realizes the sole increasing pair, for every one of the four shadings. Other permutations can have zero occurrences.",
+      "quantifiers": "For every candidate pair i,j the test checks all r in Fin n with r ≠ i and r ≠ j, with no restriction on the location of other points.",
+      "scope_and_credit": "This formalizes mesh occurrences using the paper’s Definition 2.1 and the p. 6 convention. It retains every shading constraint and the ordinary permutation domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 and n=1 the product filter is empty. For k=0 the outer filter counts avoiders. For k greater than the number of position pairs the outer filter is empty.",
+      "clause": "exact-occurrence-count",
+      "conclusion": "The outer cardinality counts permutations having exactly k occurrences. The inner cardinality measures occurrences of the chosen mesh pattern, preserving multiplicities at distinct pairs.",
+      "definitions": "occ is the cardinality of the Cartesian-product filter of IsOccurrence. The cardinality of permutations for which occ equals k is exactly the paper’s s_{n,k} for that pattern.",
+      "dependencies": "The two nested finite counts use IsOccurrence, the universe of all position pairs, and the universe of all Equiv.Perm (Fin n). Mathlib finite types and finite-set cardinality support these definitions.",
+      "hypotheses": "Every candidate pair is represented once in the finite product. Fin n and its permutation type are finite, and the occurrence predicate is decided for the finite filter.",
+      "nonvacuity": "The identity permutation exists at every n. At n=2 the increasing permutation has one occurrence and the decreasing permutation has zero occurrences for each shading.",
+      "quantifiers": "For each natural n and each σ in the full permutation type, occurrences are counted over all ordered pairs in Fin n × Fin n. The outer filter is for each natural k and pattern index.",
+      "scope_and_credit": "The paper on p. 2 defines s_{n,k} as the number of n-permutations with k occurrences. The representation by filtered finite sets is the formalization of that same statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical index pairs give reflexive equalities. The empty length and zero occurrence count are included. All impossible count fibres are empty.",
+      "clause": "equidistribution",
+      "conclusion": "The positive target is equality of the two cardinalities for every length, count and pattern pair. This is full distribution-equivalence as defined on p. 2 and asked for in Remark 1.3.",
+      "definitions": "Both sides of the equality count the same full finite permutation type with the respective exact occurrence-count filter for R a or R b.",
+      "dependencies": "The proposition relies on R, box, IsOccurrence and occ as inspected in the preceding clauses. The imports supply finite permutation and product operations.",
+      "hypotheses": "There are no additional hypotheses on σ, n, k, or the pattern indices. Each filter ranges over the entire symmetric group at that length.",
+      "nonvacuity": "The permutation universe is inhabited at every length and the conjecture requires equal counts also for distinct patterns from the two symmetry pairs.",
+      "quantifiers": "The leading universal quantifiers range over all n,k in ℕ and all a,b in Fin 4, exactly the domains specified in both bilingual statements.",
+      "scope_and_credit": "Remark 1.3 in Fang et al. is the full-symmetric-group conjecture. Remark 1.5 is its zero-count consequence. The archived Zhang–Zhao Theorem 1.1 is credited as the later written resolution of the unrestricted identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the empty type has one self-equivalence and zero selected pairs, so k=0 gives cardinality one and other k give zero. For k=0 at each length the counted permutations are the avoiders.",
+      "clause": "domains-and-empty-case",
+      "conclusion": "This realizes S_n and its exact-count fibres in the source without losing the empty permutation or the avoidance case.",
+      "definitions": "Order-preserving relabelling from one-based labels 1 through n to zero-based Fin n preserves relative positions, relative values, and mesh occurrences.",
+      "dependencies": "The empty permutation and the full finite universe are standard consequences of Equiv.Perm (Fin n). Occurrence counts come from the finite position-pair product.",
+      "hypotheses": "The only mathematical domain restrictions are nonnegative integer length and count and the four pattern indices. The definition uses every permutation of the n-element set.",
+      "nonvacuity": "The domain includes the identity permutation for every length and all four pattern indices independently of n. No hypothesis removes finite boundary cases.",
+      "quantifiers": "Length n and exact count k range over every natural number, with zero included for each. The permutation universe ranges over all equivalences of Fin n with itself.",
+      "scope_and_credit": "The original p. 2 definitions explicitly quantify n,k ≥ 0 and state s_{n,0}(p)=|S_n(p)|. The frozen assumptions spell out these same boundary conventions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e764adc272be6596391d33f30e2fe1a6686bc5a576940e443a6d4f224070bfa6",
+  "repository": "lean4human/L4H-20261210-071942-15A7-Class69MeshPatternEquidistributionOnAllPermutations",
+  "reviewer_operation": "site-review-h_1-2pRn0QpaTSiDzAVcOld_dKF2bRY6VrQDfM6AM0g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the complete Class 69 mesh-pattern question: its four indexed shadings, relative-cell convention, increasing occurrence test, exact occurrence counts, comparison of all lengths and counts, and the empty and avoidance conventions. Each is anchored above to the actual Lean bytes. Pages 2, 3, 5, 6 and 17 of Fang et al. arXiv:2606.14367v1 establish the requested domain, definition and original status. The archived source macros give the literal coordinates of the four diagrams. The original conjecture about involutions and the conjectural zero-count consequence have separate permanent problem IDs in the recent queue, and the later written solution is credited within its unrestricted scope. Both decoded languages retain the entire requested mathematical content.",
+  "source_digest": "c9ab5fc3d6d2b614fe054a2655effc72e12a5b1990511aa42ad5e0de6c489bc3",
+  "target_id": "proposition"
+}
