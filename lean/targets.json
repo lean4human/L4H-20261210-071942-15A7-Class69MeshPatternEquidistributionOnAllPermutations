@@ -24,6 +24,30 @@
           "value": "这是长度为 $2$ 的网格模式等分布分类中最后一个未决情形。肯定解答给出 $\\mathrm{dist}=105$。"
         }
       },
+      "review": {
+        "boundary_cases": "For n=0 there is a unique empty permutation and zero occurrences, and for n=1 no increasing position pair exists. The case k=0 counts avoiders. Counts above the number of available pairs have empty fibres. The wildcard R branch is precisely the fourth index.",
+        "correspondence": {
+          "conclusion": "For every length, exact count and pair of patterns, the cardinalities of the two filtered full permutation universes are equal. This is the positive proposition requested in Remark 1.3.",
+          "correspondence": "The index set, source shading coordinates, strict position and value comparisons, universal shading exclusion, occurrence cardinality, and exact-count permutation cardinality are represented explicitly. The one-based to zero-based relabelling preserves each condition.",
+          "definitions": "Definition 2.1, p. 5, gives lower-left shaded-cell coordinates. The p. 6 value-pair convention is equivalent to selecting increasing positions with increasing values. The exact four shadings follow the archived original macros for the same Class 69 patterns. Relative cell counts and the two finite cardinalities implement these definitions.",
+          "hypotheses": "The statement quantifies natural lengths and exact counts, all four patterns, all permutations of the corresponding length, and all other points in the occurrence test. It has no further restrictions.",
+          "reviewer": "site-review-h_1-2pRn0QpaTSiDzAVcOld_dKF2bRY6VrQDfM6AM0g",
+          "scope": "The fixed source asks for unrestricted distributions. Remark 1.5 and Conjecture 1 give respectively the avoidance-only consequence and the involution-domain question. Their separate permanent IDs appear in the recent queue. The archived Zhang–Zhao result answers the unrestricted claim in writing.",
+          "source_statement": "Remark 1.3, p. 3, identifies the only remaining conjectural equidistributed class as Class 69 and states the first and last pairs are each trivially equivalent. Page 2 defines equidistribution as equality of s_{n,k} for all n,k ≥ 0. The p. 17 concluding paragraph again records the full equidistribution as unresolved in this version."
+        },
+        "dependencies": "The two Mathlib imports provide finite permutation and finite-set product machinery. The proposition contains only explicit pattern and occurrence definitions and cardinalities. No literature result is used as a hypothesis or dependency of the target.",
+        "domains": "Fin 4 indexes the four mesh patterns. For each natural n, Fin n represents the ordered n-element set and Equiv.Perm (Fin n) represents its full symmetric group. All natural k, including zero, are included.",
+        "evidence": {
+          "audit_sha256": "2d382f607c4a5dca2be7d6d721df96a5b47dacde3b3c5ce80e839fc092454783",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e764adc272be6596391d33f30e2fe1a6686bc5a576940e443a6d4f224070bfa6"
+        },
+        "nonvacuity": "Every permutation domain includes an identity and the four pattern indices are concrete inhabited values. At n=2 the increasing pair in the identity provides one occurrence for every pattern. The universal proposition also compares the two distinct symmetry pairs.",
+        "preparer": "site-publication-aaf6388244581c8b09c1d348dd11f591f019309f",
+        "reviewer": "site-review-h_1-2pRn0QpaTSiDzAVcOld_dKF2bRY6VrQDfM6AM0g",
+        "source_sha256": "c9ab5fc3d6d2b614fe054a2655effc72e12a5b1990511aa42ad5e0de6c489bc3",
+        "target_digest": "895ba538e783524e8848d09fe9a4df11664f860fe9f7befdada515985426c335"
+      },
       "source": {
         "authors": [
           "Qi Fang",
@@ -39,7 +63,7 @@
         "revision": "aaf6388244581c8b09c1d348dd11f591f019309f",
         "sha256": "c9ab5fc3d6d2b614fe054a2655effc72e12a5b1990511aa42ad5e0de6c489bc3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "895ba538e783524e8848d09fe9a4df11664f860fe9f7befdada515985426c335"
     }
   }
